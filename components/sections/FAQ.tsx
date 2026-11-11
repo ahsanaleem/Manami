@@ -5,6 +5,7 @@ import { useId, useState } from "react";
 import { useT } from "@/components/global/Providers";
 import { Reveal, RevealItem } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
+import { useHeadingTag } from "./heading";
 import { durations, easeOutExpo, spring } from "@/lib/tokens";
 
 function Item({ q, a, open, onToggle }: { q: string; a: string; open: boolean; onToggle: () => void }) {
@@ -60,11 +61,12 @@ function Item({ q, a, open, onToggle }: { q: string; a: string; open: boolean; o
 
 export function FAQ() {
   const { faq } = useT();
+  const heading = useHeadingTag();
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" className="section">
       <div className="container-page max-w-[820px]">
-        <SplitText text={faq.title} className="display h2" />
+        <SplitText as={heading} text={faq.title} className="display h2" />
         <Reveal stagger={0.07} className="mt-10 flex flex-col gap-3">
           {faq.items.map((item, i) => (
             <RevealItem key={item.q}>

@@ -38,11 +38,12 @@ export const content = {
   },
   nav: {
     links: [
-      { label: "How it works", href: "#how" },
-      { label: "Readings", href: "#reading" },
-      { label: "Features", href: "#features" },
-      { label: "Pricing", href: "#pricing" },
-      { label: "FAQ", href: "#faq" },
+      { label: "Home", href: "/" },
+      { label: "How it works", href: "/how-it-works" },
+      { label: "Readings", href: "/readings" },
+      { label: "Features", href: "/features" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "FAQ", href: "/faq" },
     ],
     cta: "Get the app",
     openMenu: "Open menu",
@@ -254,7 +255,7 @@ export const content = {
   footer: {
     tagline: "dream · share · discover",
     links: [
-      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Privacy Policy", href: "/privacy-policy.html" },
       { label: "Terms of Service", href: "/terms" },
       { label: "Help Center", href: "/help" },
       { label: "Contact", href: "/contact" },

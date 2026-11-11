@@ -1,9 +1,11 @@
 "use client";
 
 import { MotionConfig } from "motion/react";
+import { usePathname } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { fx } from "@/lib/fx";
 import { dictionaries, type Lang } from "@/lib/i18n";
+import { pageTitle } from "@/lib/pages";
 import { timings } from "@/lib/tokens";
 
 type LangCtx = {
@@ -70,8 +72,15 @@ export function Providers({ children }: { children: ReactNode }) {
     const html = document.documentElement;
     html.lang = lang;
     html.dir = lang === "ar" ? "rtl" : "ltr";
-    document.title = dictionaries[lang].meta.title;
   }, [lang]);
+
+  // The server sends English titles. This keeps the tab title in the chosen language on every page.
+  const pathname = usePathname();
+  useEffect(() => {
+    const dict = dictionaries[lang];
+    const page = pathname === "/" ? undefined : dict.nav.links.find((l) => l.href === pathname);
+    document.title = page ? pageTitle(page.label) : dict.meta.title;
+  }, [lang, pathname]);
 
   const setLang = useCallback((next: Lang) => {
     const el = fadeRef.current;

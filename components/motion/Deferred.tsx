@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { startTransition, useEffect, useRef, useState, type ReactNode } from "react";
 
 type DeferredProps = {
@@ -13,6 +14,10 @@ type DeferredProps = {
 
 const INTERACTIONS = ["scroll", "keydown", "pointerdown", "touchstart"] as const;
 
+// True once the first page has hydrated. After that, a page reached by client navigation has no server HTML
+// to hold on to, so its sections render straight away instead of waiting to approach the viewport.
+let hydrated = false;
+
 /**
  * Hydrate on approach. The server renders the section as normal, for SEO and stable layout.
  * On the client the wrapper leaves that HTML untouched until the section is on screen,
@@ -20,11 +25,21 @@ const INTERACTIONS = ["scroll", "keydown", "pointerdown", "touchstart"] as const
  */
 export function Deferred({ children, load, className, margin = "1400px" }: DeferredProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const [mounted, setMounted] = useState(false);
+  const [mounted, setMounted] = useState(() => hydrated);
+
+  // A section in the shared layout (the footer) outlives a page change, but its server HTML doesn't.
+  // So a navigation mounts it straight away rather than leaving it blank until it's near.
+  const pathname = usePathname();
+  const firstPath = useRef(pathname);
+  useEffect(() => {
+    if (mounted || pathname === firstPath.current) return;
+    load().then(() => startTransition(() => setMounted(true)));
+  }, [pathname, mounted, load]);
 
   useEffect(() => {
+    hydrated = true;
     const el = ref.current;
-    if (!el) return;
+    if (!el || mounted) return;
     let done = false;
     const observers: IntersectionObserver[] = [];
 
@@ -64,6 +79,7 @@ export function Deferred({ children, load, className, margin = "1400px" }: Defer
       if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
     } else INTERACTIONS.forEach((t) => window.addEventListener(t, widen, { passive: true }));
     return stop;
+    // `mounted` is left out on purpose: it is read only to skip the observers when the section starts mounted.
   }, [load, margin]);
 
   if (typeof window === "undefined" || mounted) {

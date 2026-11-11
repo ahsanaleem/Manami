@@ -8,6 +8,7 @@ import { LoopGate } from "@/components/motion/LoopGate";
 import { Magnetic } from "@/components/motion/Magnetic";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
+import { useHeadingTag } from "./heading";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Toggle } from "@/components/ui/Toggle";
@@ -102,12 +103,13 @@ function FreeFeature({ label, included, delay }: { label: string; included: bool
 
 export function Pricing() {
   const { pricing } = useT();
+  const heading = useHeadingTag();
   const [billing, setBilling] = useState<Billing>("yearly");
 
   return (
     <section id="pricing" className="section overflow-x-clip">
       <div className="container-page flex flex-col items-center">
-        <SplitText text={pricing.title} className="display h2 max-w-[22ch] text-center" />
+        <SplitText as={heading} text={pricing.title} className="display h2 max-w-[22ch] text-center" />
 
         <Reveal delay={0.1} className="mt-6 md:mt-10">
           <Toggle

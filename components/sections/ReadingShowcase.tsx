@@ -8,6 +8,7 @@ import { Magnetic } from "@/components/motion/Magnetic";
 import { useOnScreen, useReduced } from "@/components/motion/hooks";
 import { Reveal } from "@/components/motion/Reveal";
 import { SplitText } from "@/components/motion/SplitText";
+import { useHeadingTag } from "./heading";
 import { Logo } from "@/components/ui/Logo";
 import type { ReadingSlide, SlideId } from "@/lib/content";
 import { colors, durations, easeOutExpo, spring, timings } from "@/lib/tokens";
@@ -273,6 +274,7 @@ function Segments({ count, index, progress, origin }: { count: number; index: nu
 
 export function ReadingShowcase() {
   const { reading, a11y } = useT();
+  const heading = useHeadingTag();
   const { sign, dir } = useLang();
   const reduced = useReduced();
   const slides = reading.slides;
@@ -411,7 +413,7 @@ export function ReadingShowcase() {
       </div>
 
       <div className="container-page flex flex-col items-center">
-        <SplitText text={reading.title} className="display h2 max-w-[18ch] text-center" />
+        <SplitText as={heading} text={reading.title} className="display h2 max-w-[18ch] text-center" />
 
         <Reveal className="mt-6 w-full max-w-[860px] md:mt-10">
           <div
