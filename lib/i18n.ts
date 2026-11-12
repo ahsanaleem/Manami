@@ -33,11 +33,12 @@ const ar: Content = {
   },
   nav: {
     links: [
-      { label: "كيف يعمل", href: "#how" },
-      { label: "القراءات", href: "#reading" },
-      { label: "المزايا", href: "#features" },
-      { label: "الأسعار", href: "#pricing" },
-      { label: "الأسئلة الشائعة", href: "#faq" },
+      { label: "الرئيسية", href: "/" },
+      { label: "كيف يعمل", href: "/how-it-works" },
+      { label: "القراءات", href: "/readings" },
+      { label: "المزايا", href: "/features" },
+      { label: "الأسعار", href: "/pricing" },
+      { label: "الأسئلة الشائعة", href: "/faq" },
     ],
     cta: "حمّل التطبيق",
     openMenu: "فتح القائمة",
@@ -249,7 +250,7 @@ const ar: Content = {
   footer: {
     tagline: "احلم · شارك · اكتشف",
     links: [
-      { label: "سياسة الخصوصية", href: "/privacy" },
+      { label: "سياسة الخصوصية", href: "/privacy-policy.html" },
       { label: "شروط الخدمة", href: "/terms" },
       { label: "مركز المساعدة", href: "/help" },
       { label: "اتصل بنا", href: "/contact" },
@@ -284,11 +285,12 @@ const fr: Content = {
   },
   nav: {
     links: [
-      { label: "Comment ça marche", href: "#how" },
-      { label: "Lectures", href: "#reading" },
-      { label: "Fonctions", href: "#features" },
-      { label: "Tarifs", href: "#pricing" },
-      { label: "FAQ", href: "#faq" },
+      { label: "Accueil", href: "/" },
+      { label: "Comment ça marche", href: "/how-it-works" },
+      { label: "Lectures", href: "/readings" },
+      { label: "Fonctions", href: "/features" },
+      { label: "Tarifs", href: "/pricing" },
+      { label: "FAQ", href: "/faq" },
     ],
     cta: "Obtenir l'app",
     openMenu: "Ouvrir le menu",
@@ -500,7 +502,7 @@ const fr: Content = {
   footer: {
     tagline: "rêver · partager · découvrir",
     links: [
-      { label: "Politique de confidentialité", href: "/privacy" },
+      { label: "Politique de confidentialité", href: "/privacy-policy.html" },
       { label: "Conditions d'utilisation", href: "/terms" },
       { label: "Centre d'aide", href: "/help" },
       { label: "Contact", href: "/contact" },

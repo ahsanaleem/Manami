@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { useIntro } from "@/components/global/Providers";
 import { fx } from "@/lib/fx";
 import { useReduced } from "./hooks";
@@ -49,6 +50,21 @@ export function SmoothScroll() {
       cleanup?.();
     };
   }, [reduced, introDone]);
+
+  // A new page starts at the top. Lenis keeps its own scroll position, so it has to be told,
+  // and it re-measures the page height, which a different page changes.
+  const pathname = usePathname();
+  const firstPath = useRef(true);
+  useEffect(() => {
+    if (firstPath.current) {
+      firstPath.current = false;
+      return;
+    }
+    const lenis = fx.lenis;
+    if (!lenis || window.location.hash) return;
+    lenis.resize();
+    lenis.scrollTo(0, { immediate: true, force: true });
+  }, [pathname]);
 
   return null;
 }

@@ -7,6 +7,7 @@ import { CountUp } from "@/components/motion/CountUp";
 import { useFinePointer, useOnScreen, useReduced } from "@/components/motion/hooks";
 import { LoopGate } from "@/components/motion/LoopGate";
 import { SplitText } from "@/components/motion/SplitText";
+import { useHeadingTag } from "./heading";
 import { TiltCard } from "@/components/motion/TiltCard";
 import { Avatar } from "@/components/ui/screens";
 import { colors, durations, easeOutExpo, friends, spring } from "@/lib/tokens";
@@ -298,11 +299,12 @@ function Feature({
 
 export function Features() {
   const { features } = useT();
+  const heading = useHeadingTag();
   const c = features.cards;
   return (
     <section id="features" className="section">
       <div className="container-page">
-        <SplitText text={features.title} className="display h2 max-w-[22ch]" />
+        <SplitText as={heading} text={features.title} className="display h2 max-w-[22ch]" />
         <LoopGate>
           {/* Phones get a real two-column bento: wide cards for what needs the width, pairs for the rest. */}
           <ul className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:mt-12 lg:grid-cols-4">

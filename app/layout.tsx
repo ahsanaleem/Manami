@@ -7,6 +7,8 @@ import { Providers } from "@/components/global/Providers";
 import { ScrollProgress } from "@/components/global/ScrollProgress";
 import { Starfield } from "@/components/global/Starfield";
 import { SmoothScroll } from "@/components/motion/SmoothScroll";
+import { LazyFooter } from "@/components/sections/LazySections";
+import { Nav } from "@/components/sections/Nav";
 import { content } from "@/lib/content";
 import "./globals.css";
 
@@ -72,7 +74,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <Loader />
           <ScrollProgress />
           <Cursor />
-          {children}
+          <Nav />
+          <main id="main">{children}</main>
+          <LazyFooter />
         </Providers>
       </body>
     </html>

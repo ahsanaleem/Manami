@@ -288,8 +288,14 @@ html[lang="ar"] .display {
   transform-origin: right center;
 }
 .link-slide:hover::after,
-.link-slide:focus-visible::after {
+.link-slide:focus-visible::after,
+.link-slide.is-current::after {
   transform: scaleX(1);
+}
+
+/* An inner page opens on its own section, which needs room to clear the fixed nav. */
+#main > .section:first-child {
+  padding-top: calc(88px + clamp(24px, 5vw, 72px));
 }
 
 /* Buttons */

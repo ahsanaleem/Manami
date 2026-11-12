@@ -13,6 +13,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Logo } from "@/components/ui/Logo";
 import { PhoneFrame } from "@/components/ui/PhoneFrame";
 import { StatusBar, StoryRow } from "@/components/ui/screens";
+import { useHeadingTag } from "./heading";
 import { colors, spring } from "@/lib/tokens";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -140,10 +141,11 @@ function ShareLayer() {
 /** Without pinning: the three states side by side, read in order. */
 function ReducedLayout() {
   const { how, a11y } = useT();
+  const Heading = useHeadingTag();
   return (
     <section id="how" className="section">
       <div className="container-page">
-        <h2 className="display h2 max-w-[20ch]">{how.title}</h2>
+        <Heading className="display h2 max-w-[20ch]">{how.title}</Heading>
         <ol className="mt-14 grid gap-14 md:grid-cols-3 md:gap-6">
           {how.steps.map((step, i) => (
             <li key={step.title} className="flex flex-col items-center md:items-start">
@@ -175,6 +177,7 @@ export function HowItWorks() {
 
 function PinnedLayout() {
   const { how, a11y } = useT();
+  const Heading = useHeadingTag();
   const { sign, lang } = useLang();
   const [active, setActive] = useState(0);
   const root = useRef<HTMLDivElement>(null);
@@ -254,7 +257,7 @@ function PinnedLayout() {
               <Logo />
             </motion.div>
             <Reveal>
-              <h2 className="display text-[clamp(1.4rem,6.6vw,3.25rem)] md:max-w-[16ch] md:text-[clamp(1.6rem,4.2vw,3.25rem)]">{how.title}</h2>
+              <Heading className="display text-[clamp(1.4rem,6.6vw,3.25rem)] md:max-w-[16ch] md:text-[clamp(1.6rem,4.2vw,3.25rem)]">{how.title}</Heading>
             </Reveal>
 
             {/* Tablet and up: all three steps with a line drawing between them */}
